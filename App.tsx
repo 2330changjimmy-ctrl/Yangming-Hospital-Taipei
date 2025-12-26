@@ -127,24 +127,28 @@ const LeaveRequestForm = ({ initialData, onClose }: { initialData?: Partial<Leav
             </div>
             <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-700">開始時間</label>
-                <div className="flex gap-2 items-center">
+                <div className="flex flex-col sm:flex-row gap-2 sm:items-center">
                     <div className="flex-1">
                         <Input type="date" value={startParts.date} onChange={(e) => handleDateTimeChange('start_datetime', 'date', e.target.value)} />
                     </div>
-                    <TimeSelect value={startParts.hour} onChange={(v) => handleDateTimeChange('start_datetime', 'hour', v)} options={hours} />
-                    <span className="text-slate-400">:</span>
-                    <TimeSelect value={startParts.minute} onChange={(v) => handleDateTimeChange('start_datetime', 'minute', v)} options={minutes} />
+                    <div className="flex gap-2 items-center">
+                        <TimeSelect value={startParts.hour} onChange={(v) => handleDateTimeChange('start_datetime', 'hour', v)} options={hours} />
+                        <span className="text-slate-400">:</span>
+                        <TimeSelect value={startParts.minute} onChange={(v) => handleDateTimeChange('start_datetime', 'minute', v)} options={minutes} />
+                    </div>
                 </div>
             </div>
             <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-700">結束時間</label>
-                <div className="flex gap-2 items-center">
+                <div className="flex flex-col sm:flex-row gap-2 sm:items-center">
                     <div className="flex-1">
                         <Input type="date" value={endParts.date} onChange={(e) => handleDateTimeChange('end_datetime', 'date', e.target.value)} />
                     </div>
-                    <TimeSelect value={endParts.hour} onChange={(v) => handleDateTimeChange('end_datetime', 'hour', v)} options={hours} />
-                    <span className="text-slate-400">:</span>
-                    <TimeSelect value={endParts.minute} onChange={(v) => handleDateTimeChange('end_datetime', 'minute', v)} options={minutes} />
+                    <div className="flex gap-2 items-center">
+                        <TimeSelect value={endParts.hour} onChange={(v) => handleDateTimeChange('end_datetime', 'hour', v)} options={hours} />
+                        <span className="text-slate-400">:</span>
+                        <TimeSelect value={endParts.minute} onChange={(v) => handleDateTimeChange('end_datetime', 'minute', v)} options={minutes} />
+                    </div>
                 </div>
             </div>
             {initialData?.id && (
@@ -190,7 +194,6 @@ const EmployeeForm = ({ initialData, teams, onClose, onSuccess }: { initialData?
         personal_leave_used: initialData?.personal_leave_used || 0
     });
 
-    // Sync state when initialData changes to ensure form is populated correctly when switching between employees
     useEffect(() => {
         if (initialData) {
             setFormData({
@@ -242,7 +245,7 @@ const EmployeeForm = ({ initialData, teams, onClose, onSuccess }: { initialData?
                 <Input value={formData.name} onChange={e => handleChange('name', e.target.value)} required placeholder="輸入員工姓名" />
             </div>
             
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                     <label className="text-sm font-medium text-slate-700">所屬團隊</label>
                     <select 
@@ -430,7 +433,7 @@ const CalendarPage = () => {
                              {DateUtils.format(monthDate, 'yyyy年 MMMM')}
                          </h3>
                     </div>
-                    <div className="grid grid-cols-7 border-t border-l border-slate-200 rounded-xl overflow-hidden shadow-sm bg-white ring-1 ring-slate-100">
+                    <div className="grid grid-cols-7 border-t border-l border-slate-200 rounded-xl overflow-hidden shadow-sm bg-white ring-1 ring-slate-100 min-w-[700px]">
                         {days}
                     </div>
                 </div>
@@ -440,15 +443,15 @@ const CalendarPage = () => {
         const weekHeaders = ['一', '二', '三', '四', '五', '六', '日'];
 
         return (
-            <div className="h-full overflow-y-auto pr-1 scroll-smooth">
-                <div className="sticky top-0 z-20 grid grid-cols-7 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm mb-2 rounded-t-lg">
+            <div className="h-full overflow-y-auto pr-1 scroll-smooth overflow-x-auto">
+                <div className="sticky top-0 z-20 grid grid-cols-7 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm mb-2 rounded-t-lg min-w-[700px]">
                     {weekHeaders.map((d, i) => (
                         <div key={i} className="py-2.5 text-center text-xs font-black text-slate-400 uppercase tracking-widest bg-slate-50/50">
                             {d}
                         </div>
                     ))}
                 </div>
-                <div className="px-1">
+                <div className="px-1 min-w-[700px]">
                     {months}
                 </div>
             </div>
@@ -552,55 +555,57 @@ const CalendarPage = () => {
         };
 
         return (
-            <div className="flex flex-col h-[600px] overflow-y-auto border border-slate-200 rounded-lg bg-white">
-                <div className="flex border-b border-slate-200 sticky top-0 bg-white z-20 shadow-sm">
-                    <div className="w-16 flex-shrink-0 border-r border-slate-200 bg-slate-50"></div>
-                    {weekDays.map((day, i) => (
-                        <div key={i} className="flex-1 text-center py-2 border-r border-slate-200 last:border-r-0 bg-slate-50 font-medium text-sm">
-                            <div className="text-slate-500 uppercase text-[10px] tracking-wider mb-0.5">{DateUtils.format(day, 'EEE')}</div>
-                            <div className={`text-base ${DateUtils.isToday(day) ? 'text-sky-600 font-bold' : 'text-slate-900'}`}>{DateUtils.format(day, 'd')}</div>
-                        </div>
-                    ))}
-                </div>
-                <div className="flex flex-1 relative">
-                    <div className="w-16 flex-shrink-0 border-r border-slate-200 bg-slate-50">
-                        {hours.map(h => (
-                            <div key={h} style={{ height: SLOT_HEIGHT }} className="text-[10px] text-slate-400 text-right pr-2 pt-1 border-b border-slate-100 last:border-b-0 box-border">
-                                {h.toString().padStart(2, '0')}:00
+            <div className="h-[600px] overflow-auto border border-slate-200 rounded-lg bg-white relative">
+                <div className="min-w-[700px] h-full flex flex-col">
+                    <div className="flex border-b border-slate-200 sticky top-0 bg-white z-20 shadow-sm">
+                        <div className="w-16 flex-shrink-0 border-r border-slate-200 bg-slate-50 sticky left-0 z-30"></div>
+                        {weekDays.map((day, i) => (
+                            <div key={i} className="flex-1 text-center py-2 border-r border-slate-200 last:border-r-0 bg-slate-50 font-medium text-sm">
+                                <div className="text-slate-500 uppercase text-[10px] tracking-wider mb-0.5">{DateUtils.format(day, 'EEE')}</div>
+                                <div className={`text-base ${DateUtils.isToday(day) ? 'text-sky-600 font-bold' : 'text-slate-900'}`}>{DateUtils.format(day, 'd')}</div>
                             </div>
                         ))}
                     </div>
-                    <div className="flex-1 relative grid grid-cols-7 divide-x divide-slate-100">
-                        {weekDays.map((day, dayIndex) => {
-                            const events = getDayEvents(day);
-                            return (
-                                <div key={dayIndex} className="relative h-full" onClick={() => handleDateClick(day)}>
-                                    {hours.map(h => <div key={h} style={{ height: SLOT_HEIGHT }} className="border-b border-slate-50/50 box-border"></div>)}
-                                    
-                                    {events.map((evItem) => {
-                                        const startTime = DateUtils.format(DateUtils.parseISO(evItem.req.start_datetime), 'HH:mm');
-                                        const endTime = DateUtils.format(DateUtils.parseISO(evItem.req.end_datetime), 'HH:mm');
-                                        const isNarrow = evItem.colCount > 2;
-                                        
-                                        return (
-                                            <div 
-                                                key={evItem.req.id} 
-                                                onClick={(e) => { e.stopPropagation(); setSelectedEvent(evItem.req); setShowForm(true); }}
-                                                className={`absolute rounded-sm text-white cursor-pointer hover:opacity-95 z-10 overflow-hidden border border-white/20 shadow-sm transition-all flex flex-col justify-center leading-none ${isNarrow ? 'px-1 py-0.5' : 'px-2 py-1'}`}
-                                                style={evItem.style}
-                                            >
-                                                <div className={`font-bold truncate ${isNarrow ? 'text-[9px]' : 'text-[11px]'} mb-0.5`} style={{ textShadow: '0 1px 2px rgba(0,0,0,0.2)' }}>
-                                                    {evItem.emp.name}
-                                                </div>
-                                                <div className={`opacity-90 font-medium ${isNarrow ? 'text-[8px]' : 'text-[10px]'} tracking-tight`}>
-                                                    {startTime}-{endTime}
-                                                </div>
-                                            </div>
-                                        );
-                                    })}
+                    <div className="flex flex-1 relative">
+                        <div className="w-16 flex-shrink-0 border-r border-slate-200 bg-slate-50 sticky left-0 z-30">
+                            {hours.map(h => (
+                                <div key={h} style={{ height: SLOT_HEIGHT }} className="text-[10px] text-slate-400 text-right pr-2 pt-1 border-b border-slate-100 last:border-b-0 box-border bg-slate-50">
+                                    {h.toString().padStart(2, '0')}:00
                                 </div>
-                            );
-                        })}
+                            ))}
+                        </div>
+                        <div className="flex-1 relative grid grid-cols-7 divide-x divide-slate-100">
+                            {weekDays.map((day, dayIndex) => {
+                                const events = getDayEvents(day);
+                                return (
+                                    <div key={dayIndex} className="relative h-full" onClick={() => handleDateClick(day)}>
+                                        {hours.map(h => <div key={h} style={{ height: SLOT_HEIGHT }} className="border-b border-slate-50/50 box-border"></div>)}
+                                        
+                                        {events.map((evItem) => {
+                                            const startTime = DateUtils.format(DateUtils.parseISO(evItem.req.start_datetime), 'HH:mm');
+                                            const endTime = DateUtils.format(DateUtils.parseISO(evItem.req.end_datetime), 'HH:mm');
+                                            const isNarrow = evItem.colCount > 2;
+                                            
+                                            return (
+                                                <div 
+                                                    key={evItem.req.id} 
+                                                    onClick={(e) => { e.stopPropagation(); setSelectedEvent(evItem.req); setShowForm(true); }}
+                                                    className={`absolute rounded-sm text-white cursor-pointer hover:opacity-95 z-10 overflow-hidden border border-white/20 shadow-sm transition-all flex flex-col justify-center leading-none ${isNarrow ? 'px-1 py-0.5' : 'px-2 py-1'}`}
+                                                    style={evItem.style}
+                                                >
+                                                    <div className={`font-bold truncate ${isNarrow ? 'text-[9px]' : 'text-[11px]'} mb-0.5`} style={{ textShadow: '0 1px 2px rgba(0,0,0,0.2)' }}>
+                                                        {evItem.emp.name}
+                                                    </div>
+                                                    <div className={`opacity-90 font-medium ${isNarrow ? 'text-[8px]' : 'text-[10px]'} tracking-tight`}>
+                                                        {startTime}-{endTime}
+                                                    </div>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                );
+                            })}
+                        </div>
                     </div>
                 </div>
             </div>
@@ -669,25 +674,25 @@ const CalendarPage = () => {
 
         return (
             <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden h-full flex flex-col">
-                <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
-                     <div className="flex items-center gap-3">
+                <div className="p-4 border-b border-slate-100 flex flex-col sm:flex-row justify-between sm:items-center bg-slate-50/50 gap-4">
+                     <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                         <h3 className="font-bold text-slate-700">{DateUtils.format(currentDate, 'yyyy年 MMMM')} 請假明細</h3>
                         {sortConfig && (
-                            <div className="flex items-center gap-2 text-xs bg-sky-50 text-sky-700 px-3 py-1.5 rounded-full border border-sky-100 animate-in fade-in">
+                            <div className="flex items-center gap-2 text-xs bg-sky-50 text-sky-700 px-3 py-1.5 rounded-full border border-sky-100 animate-in fade-in w-fit">
                                 <span>排序: {sortConfig.key === 'date' ? '時間' : '狀態'} ({sortConfig.direction === 'asc' ? '升冪' : '降冪'})</span>
                                 <button onClick={() => setSortConfig(null)} className="hover:text-sky-900"><X className="w-3 h-3" /></button>
                             </div>
                         )}
                      </div>
-                     <div className="flex items-center gap-2">
+                     <div className="flex items-center gap-2 self-start sm:self-auto">
                          <Button variant="outline" size="sm" onClick={handleExport} className="h-7 text-xs px-2.5">
                             <FileSpreadsheet className="w-3.5 h-3.5 mr-1.5" /> 匯出 Excel
                          </Button>
                          <Badge variant="secondary" className="px-2">共 {monthRequests.length} 筆</Badge>
                      </div>
                 </div>
-                <div className="overflow-y-auto flex-1 p-0">
-                    <table className="w-full text-sm text-left">
+                <div className="overflow-auto flex-1 p-0">
+                    <table className="w-full text-sm text-left min-w-[800px]">
                         <thead className="bg-slate-50 border-b border-slate-200 font-medium text-slate-500 sticky top-0 z-10">
                             <tr>
                                 <th className="px-4 py-3">員工</th>
@@ -800,33 +805,33 @@ const CalendarPage = () => {
 
     return (
         <div className="space-y-4 h-full flex flex-col">
-            <div className="flex justify-between items-center flex-shrink-0">
-                <div className="flex items-center gap-4">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center flex-shrink-0 gap-4">
+                <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-start">
                     <h1 className="text-2xl font-bold text-slate-900">行事曆</h1>
                     <div className="flex bg-slate-100 rounded-lg p-1 shadow-inner">
-                        <button onClick={() => setView('month')} className={`px-4 py-1 rounded-md text-xs font-semibold transition-all ${view === 'month' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500 hover:text-slate-900'}`}>月曆</button>
-                        <button onClick={() => setView('week')} className={`px-4 py-1 rounded-md text-xs font-semibold transition-all ${view === 'week' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500 hover:text-slate-900'}`}>週曆</button>
-                        <button onClick={() => setView('list')} className={`px-4 py-1 rounded-md text-xs font-semibold transition-all ${view === 'list' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500 hover:text-slate-900'}`}>列表</button>
+                        <button onClick={() => setView('month')} className={`px-3 sm:px-4 py-1 rounded-md text-xs font-semibold transition-all ${view === 'month' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500 hover:text-slate-900'}`}>月曆</button>
+                        <button onClick={() => setView('week')} className={`px-3 sm:px-4 py-1 rounded-md text-xs font-semibold transition-all ${view === 'week' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500 hover:text-slate-900'}`}>週曆</button>
+                        <button onClick={() => setView('list')} className={`px-3 sm:px-4 py-1 rounded-md text-xs font-semibold transition-all ${view === 'list' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500 hover:text-slate-900'}`}>列表</button>
                     </div>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex gap-2 w-full sm:w-auto justify-between sm:justify-end">
                     <Button variant="outline" size="sm" onClick={handleToday} className="h-8">今天</Button>
                     <div className="flex items-center bg-white border border-slate-200 rounded-md shadow-sm h-8 overflow-hidden">
                         <button onClick={handlePrev} className="px-2 hover:bg-slate-50 h-full border-r border-slate-100"><ChevronLeft className="w-4 h-4" /></button>
-                        <span className="px-3 text-xs font-bold min-w-[110px] text-center hidden sm:inline-block">
-                             {view === 'month' ? '檢視起始月' : DateUtils.format(currentDate, 'yyyy年 MMMM')}
+                        <span className="px-3 text-xs font-bold min-w-[90px] sm:min-w-[110px] text-center inline-block">
+                             {view === 'month' ? (window.innerWidth < 640 ? DateUtils.format(currentDate, 'yyyy/MM') : '檢視起始月') : DateUtils.format(currentDate, 'yyyy年 MMMM')}
                         </span>
                         <button onClick={handleNext} className="px-2 hover:bg-slate-50 h-full"><ChevronRight className="w-4 h-4" /></button>
                     </div>
                     <Button size="sm" onClick={() => { setSelectedEvent({}); setShowForm(true); }} className="h-8">
-                        <Plus className="w-4 h-4 mr-1.5" /> <span className="hidden sm:inline">新增</span>
+                        <Plus className="w-4 h-4 mr-1.5" /> <span className="inline">新增</span>
                     </Button>
                 </div>
             </div>
 
             <div className="flex-1 overflow-hidden">
                 {view === 'month' && <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-3 h-full overflow-hidden">{renderYearView()}</div>}
-                {view === 'week' && <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-3 h-full overflow-hidden">{renderWeekGrid()}</div>}
+                {view === 'week' && <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-0 sm:p-3 h-full overflow-hidden">{renderWeekGrid()}</div>}
                 {view === 'list' && renderListView()}
             </div>
 
@@ -946,7 +951,7 @@ const EmployeesPage = () => {
                 <div className="flex items-center gap-4">
                     <h1 className="text-2xl font-bold text-slate-900">員工管理</h1>
                     {sortConfig && (
-                         <div className="flex items-center gap-2 text-xs bg-sky-50 text-sky-700 px-3 py-1.5 rounded-full border border-sky-100">
+                         <div className="hidden sm:flex items-center gap-2 text-xs bg-sky-50 text-sky-700 px-3 py-1.5 rounded-full border border-sky-100">
                             <span>排序: {sortConfig.key === 'name' ? '姓名' : sortConfig.key === 'team' ? '團隊' : '職位'} ({sortConfig.direction === 'asc' ? 'A-Z' : 'Z-A'})</span>
                             <button onClick={() => setSortConfig(null)} className="hover:text-sky-900"><X className="w-3 h-3" /></button>
                         </div>
@@ -954,13 +959,14 @@ const EmployeesPage = () => {
                 </div>
                 <Button onClick={handleAddNew}>
                     <Plus className="w-4 h-4 mr-1.5" /> <span className="hidden sm:inline">新增員工</span>
+                    <span className="sm:hidden">新增</span>
                 </Button>
             </div>
 
             <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex-1 flex flex-col">
-                 <div className="overflow-x-auto">
-                    <table className="w-full text-sm text-left">
-                        <thead className="bg-slate-50 border-b border-slate-200 font-medium text-slate-500">
+                 <div className="overflow-auto flex-1">
+                    <table className="w-full text-sm text-left min-w-[800px]">
+                        <thead className="bg-slate-50 border-b border-slate-200 font-medium text-slate-500 sticky top-0 z-10">
                             <tr>
                                 <th 
                                     className="px-4 py-3 cursor-pointer hover:bg-slate-100 transition-colors select-none"
