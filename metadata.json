@@ -1,5 +1,5 @@
 {
-  "name": "Latest YM LeaveFlow",
-  "description": "A comprehensive leave management system featuring calendar scheduling, team management, and analytical dashboards.",
+  "name": "Stock Analysis Agent v2",
+  "description": "A reliability-first stock analysis agent specification covering source governance, freshness controls, filing verification, and valuation readiness gates.",
   "requestFramePermissions": []
 }
