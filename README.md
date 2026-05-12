@@ -1,20 +1,24 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Stock Analysis Agent v2
 
-# Run and deploy your AI Studio app
+This app presents a Traditional Chinese system prompt and workflow specification for a reliability-first stock analysis agent.
 
-This contains everything you need to run your app locally.
+The v2 specification focuses on:
 
-View your app in AI Studio: https://ai.studio/apps/drive/1i4jqaIfVnpu2XYGEaJv8z2VMS2Q0eXCz
+- Current-date and filing freshness checks before analysis.
+- Source governance across A0/A1/B1/B2/C/D tiers.
+- Document date, event date, and period-covered tracking for every source.
+- Separation of disclosed facts, management claims, forward guidance, media narrative, assumptions, and unknowns.
+- Financial-statement validation before any valuation.
+- Valuation readiness gates that output "not ready" when filings, share count, dilution, segment disclosure, or cash-flow evidence is incomplete.
+- Required report fields, red flags, and QA metrics.
 
-## Run Locally
+## Run locally
 
-**Prerequisites:**  Node.js
-
+**Prerequisite:** Node.js
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
+2. Start the development server:
    `npm run dev`
+3. Build for production:
+   `npm run build`
